@@ -87,3 +87,92 @@ body {
         transform: translateY(0px);
     }
 }
+
+
+/* =================================
+   ANIMATED NAVIGATION CHARACTER
+================================= */
+
+.character-button {
+
+    position: fixed;
+
+    right: 35px;
+    bottom: 25px;
+
+    width: 150px;
+    height: 180px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 100;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* Character Video */
+
+.navigation-character {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+}
+
+
+/* Hover Effect */
+
+.character-button:hover {
+
+    transform: scale(1.12) translateY(-5px);
+
+}
+
+
+/* Click Effect */
+
+.character-button:active {
+
+    transform: scale(0.95);
+
+}
+
+
+/* Keyboard Accessibility */
+
+.character-button:focus-visible {
+
+    outline: 3px solid white;
+    outline-offset: 5px;
+    border-radius: 12px;
+
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .character-button {
+
+        width: 100px;
+        height: 125px;
+
+        right: 15px;
+        bottom: 15px;
+
+    }
+
+}
+
