@@ -1,3 +1,5 @@
+const API_URL =
+  "https://healthygo-c4gh.netlify.app/.netlify/functions/chat";
 const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
 const chatMessages = document.getElementById("chatMessages");
