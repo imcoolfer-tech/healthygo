@@ -1,13 +1,9 @@
 
 export default async (request) => {
-  return new Response(
-    JSON.stringify({
-      message: "Healthy.go backend berhasil dijalankan!"
-    }),
-    {
-      headers: {
-        "Content-Type": "application/json"
-      }
-    }
-  );
+  return Response.json({
+    backend: "online",
+    apiKeyConfigured: Boolean(
+      process.env.OPENAI_API_KEY
+    )
+  });
 };
