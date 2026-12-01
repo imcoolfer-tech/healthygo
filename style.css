@@ -88,11 +88,6 @@ body {
     }
 }
 
-
-/* =================================
-   ANIMATED NAVIGATION CHARACTER
-================================= */
-
 .character-button {
 
     position: fixed;
@@ -100,8 +95,8 @@ body {
     right: 35px;
     bottom: 25px;
 
-    width: 150px;
-    height: 180px;
+    width: 350px;
+    height: 280px;
 
     display: flex;
     justify-content: center;
