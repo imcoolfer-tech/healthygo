@@ -94,6 +94,8 @@ body {
 
     right: 35px;
     bottom: 25px;
+    width: 350px;
+    height: 280px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -159,7 +161,6 @@ body {
 
         width: 100px;
         height: 125px;
-
         right: 15px;
         bottom: 15px;
 
