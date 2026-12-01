@@ -1,22 +1,219 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Healthy.go - Dashboard</title>
+    <title>Healthy.go</title>
 
+    <link rel="stylesheet" href="next.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <video id="background-video" autoplay muted loop playsinline>
-        <source src="./main.mp4" type="video/mp4">
-    </video>
 
-    <a href="./index.html">Return to Home</a>
+    <!-- VIDEO BACKGROUND -->
+    <div class="background">
+        <video autoplay muted loop playsinline>
+            <source src="./main.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- BACKGROUND OVERLAY -->
+    <div class="background-overlay"></div>
+
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">♥</span>
+            Healthy<span class="logo-highlight">.go</span>
+        </a>
+
+        <div class="nav-center">
+            <span class="online-dot"></span>
+            AI HEALTH COMPANION
+        </div>
+
+        <a href="index.html" class="back-button">
+            ← Back Home
+        </a>
+
+    </nav>
+
+
+    <!-- MAIN INTERFACE -->
+    <main class="main-container">
+
+        <!-- CHARACTER SECTION -->
+        <section class="character-section">
+
+            <div class="character-intro">
+
+                <span class="eyebrow">
+                    YOUR PERSONAL HEALTH ASSISTANT
+                </span>
+
+                <h1>
+                    Your health,<br>
+                    <span>our conversation.</span>
+                </h1>
+
+                <p>
+                    pertanyaan mengenai kesehatan
+                </p>
+
+            </div>
+
+
+            <!-- CHARACTER -->
+            <div class="character-wrapper">
+
+                <div class="character-glow"></div>
+
+                <video
+                    class="character-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline>
+
+                    <source src="assets/character.webm" type="video/webm">
+
+                    Your browser does not support video.
+                </video>
+
+            </div>
+
+
+            <!-- CHARACTER STATUS -->
+            <div class="character-status">
+
+                <span class="online-dot"></span>
+
+                <div>
+                    <strong>Healthy AI</strong>
+                    <p>Your companion is ready</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAT SECTION -->
+        <section class="chat-section">
+
+            <div class="chat-window">
+
+                <!-- CHAT HEADER -->
+                <header class="chat-header">
+
+                    <div class="chat-profile">
+
+                        <div class="ai-avatar">
+                            ✦
+                        </div>
+
+                        <div>
+                            <h2>Healthy AI</h2>
+                            <p>
+                                <span class="online-dot"></span>
+                                Your health companion
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <button class="clear-button" id="clearChat" type="button">
+                        Clear chat
+                    </button>
+
+                </header>
+
+
+                <!-- CHAT MESSAGES -->
+                <div class="chat-messages" id="chatMessages">
+
+                    <!-- INITIAL AI MESSAGE -->
+                    <div class="message ai-message">
+
+                        <div class="message-avatar">✦</div>
+
+                        <div class="message-content">
+
+                            <span class="sender-name">Healthy AI</span>
+
+                            <div class="message-bubble">
+                                Hello! Welcome to Healthy.go.
+
+                                <br><br>
+
+                                I'm your personal health companion.
+                                You can ask me questions about health,
+                                the human body, or healthy lifestyles.
+
+                                <br><br>
+
+                                What would you like to know today?
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TYPING INDICATOR -->
+                <div class="typing-indicator" id="typingIndicator">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                    <p>Healthy AI is thinking...</p>
+
+                </div>
+
+
+                <!-- CHAT INPUT -->
+                <form class="chat-input-container" id="chatForm">
+
+                    <input
+                        type="text"
+                        id="userInput"
+                        placeholder="Ask anything about your health..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="sendButton">
+                        ↑
+                    </button>
+
+                </form>
+
+
+                <!-- DISCLAIMER -->
+                <p class="disclaimer">
+                    AI responses are informational and do not replace professional medical advice.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="next.js"></script>
 
 </body>
-
 </html>
