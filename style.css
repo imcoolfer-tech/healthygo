@@ -178,3 +178,25 @@ body {
 
     object-fit: contain;
 }
+
+.custom-image2 {
+    position: absolute;
+    top: 150px;
+    left: 700px;
+
+    width: 250px;
+    height: 200px;
+
+    object-fit: contain;
+}
+
+.custom-image3 {
+    position: absolute;
+    top: 450px;
+    left: 100px;
+
+    width: 250px;
+    height: 200px;
+
+    object-fit: contain;
+}
