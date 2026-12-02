@@ -200,3 +200,47 @@ body {
 
     object-fit: contain;
 }
+
+/* HEART RATE DISPLAY */
+
+.heart-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+.heart-container .main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.heart-bpm {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-family: monospace;
+
+    z-index: 5;
+}
+
+#bpm-value {
+    font-size: 35px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255,255,255,0.7);
+}
+
+.bpm-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
