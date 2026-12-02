@@ -1,14 +1,17 @@
 
 // =====================================
-// 1. ANIMASI GAMBAR HATI
+// 1. ANIMASI HEART CONTAINER
 // =====================================
 
-const image = document.getElementById("floating-image");
+const heartContainer = document.querySelector(".heart-container");
 
 let position = 0;
 let direction = -1;
 
 function animateImage() {
+
+    if (!heartContainer) return;
+
     position += direction * 0.5;
 
     if (position <= -20) {
@@ -19,12 +22,15 @@ function animateImage() {
         direction = -1;
     }
 
-    image.style.transform = `translateY(${position}px)`;
+    heartContainer.style.transform =
+        `translateY(${position}px)`;
 
     requestAnimationFrame(animateImage);
 }
 
-animateImage();
+if (heartContainer) {
+    animateImage();
+}
 
 
 // =====================================
@@ -51,6 +57,11 @@ async function updateBPM() {
 
     const bpmElement = document.getElementById("bpm-value");
 
+    if (!bpmElement) {
+        console.error("BPM element not found!");
+        return;
+    }
+
     const { data, error } = await supabaseClient
         .from("sensor_data")
         .select("bpm")
@@ -67,8 +78,11 @@ async function updateBPM() {
         const bpm = Math.round(Number(data[0].bpm));
 
         if (Number.isFinite(bpm)) {
+
             bpmElement.textContent = bpm;
+
             console.log("Latest BPM:", bpm);
+
         }
     }
 }
