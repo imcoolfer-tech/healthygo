@@ -17,13 +17,11 @@ function getCorsHeaders(origin) {
 }
 
 export default async (request) => {
-
     const origin = request.headers.get("origin");
     const headers = getCorsHeaders(origin);
 
     // Handle browser preflight request
     if (request.method === "OPTIONS") {
-
         if (origin !== ALLOWED_ORIGIN) {
             return new Response(null, {
                 status: 403,
@@ -54,7 +52,6 @@ export default async (request) => {
     }
 
     try {
-
         const { message } = await request.json();
 
         if (
@@ -68,15 +65,16 @@ export default async (request) => {
             );
         }
 
-        const apiKey = process.env.OPENAI_API_KEY;
+        // Groq API Key
+        const apiKey = process.env.GROQ_API_KEY;
 
         if (!apiKey) {
-            throw new Error("OPENAI_API_KEY tidak ditemukan.");
+            throw new Error("GROQ_API_KEY tidak ditemukan.");
         }
 
-        // Send request to OpenAI
+        // Send request to Groq
         const aiResponse = await fetch(
-            "https://api.openai.com/v1/responses",
+            "https://api.groq.com/openai/v1/chat/completions",
             {
                 method: "POST",
 
@@ -86,29 +84,39 @@ export default async (request) => {
                 },
 
                 body: JSON.stringify({
-                    model: "gpt-4.1-mini",
+                    model: "openai/gpt-oss-20b",
 
-                    instructions: `
-                        Kamu adalah Healthy AI,
-                        asisten informasi kesehatan.
+                    messages: [
+                        {
+                            role: "system",
+                            content: `
+                                Kamu adalah Healthy AI,
+                                asisten informasi kesehatan.
 
-                        Gunakan bahasa Indonesia yang mudah dipahami.
-                        Jawab dengan ramah, jelas, dan informatif.
+                                Gunakan bahasa Indonesia yang mudah dipahami.
+                                Jawab dengan ramah, jelas, dan informatif.
 
-                        Berikan informasi berdasarkan pengetahuan
-                        kesehatan yang dapat dipercaya.
+                                Berikan informasi berdasarkan pengetahuan
+                                kesehatan yang dapat dipercaya.
 
-                        Jangan memberikan diagnosis pasti
-                        atau menggantikan tenaga medis.
+                                Jangan memberikan diagnosis pasti
+                                atau menggantikan tenaga medis.
 
-                        Jangan meminta informasi pribadi
-                        yang tidak diperlukan.
+                                Jangan meminta informasi pribadi
+                                yang tidak diperlukan.
 
-                        Jika pengguna mengalami keadaan darurat,
-                        sarankan mencari pertolongan medis segera.
-                    `,
+                                Jika pengguna mengalami keadaan darurat,
+                                sarankan mencari pertolongan medis segera.
+                            `
+                        },
+                        {
+                            role: "user",
+                            content: message.trim()
+                        }
+                    ],
 
-                    input: message
+                    temperature: 0.7,
+                    max_tokens: 1024
                 })
             }
         );
@@ -116,20 +124,15 @@ export default async (request) => {
         const data = await aiResponse.json();
 
         if (!aiResponse.ok) {
-
-            console.error("OpenAI API Error:", data.error);
+            console.error("Groq API Error:", data);
 
             return Response.json(
-                { error: "OpenAI gagal memproses pesan." },
+                { error: "Groq gagal memproses pesan." },
                 { status: 502, headers }
             );
         }
 
-        const reply = data.output
-            ?.flatMap(item => item.content || [])
-            ?.filter(item => item.type === "output_text")
-            ?.map(item => item.text)
-            ?.join("\n");
+        const reply = data.choices?.[0]?.message?.content;
 
         if (!reply) {
             throw new Error("Jawaban AI kosong.");
@@ -141,7 +144,6 @@ export default async (request) => {
         );
 
     } catch (error) {
-
         console.error("Backend Error:", error);
 
         return Response.json(
