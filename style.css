@@ -269,14 +269,14 @@ body {
 
 .bubble1 {
     top: 150px;
-    left: 100px;
+    right: 150px;
 }
 
 /* BUBBLE 2 */
 
 .bubble2 {
-    top: 450px;
-    left: 100px;
+    top: 480px;
+    left: 150px;
 }
 
 /* =====================================
