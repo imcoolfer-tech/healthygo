@@ -268,8 +268,10 @@ body {
 /* BUBBLE 1 */
 
 .bubble1 {
-    top: 150px;
-    right: 150px;
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    left: auto;
 }
 
 /* BUBBLE 2 */
