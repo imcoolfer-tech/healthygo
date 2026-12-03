@@ -270,14 +270,16 @@ body {
 .bubble1 {
     position: fixed;
     top: 30px;
-    right: 40px;
+    right: 120px;
     left: auto;
 }
 
 /* BUBBLE 2 */
 
 .bubble2 {
-    bottom: 200px;
+   position:fixed;
+   top: auto;
+    bottom: 180px;
     left: 250px;
 }
 
