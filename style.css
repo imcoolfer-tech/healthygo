@@ -253,44 +253,31 @@ body {
    11. CUSTOM BUBBLES
 ===================================== */
 
-.custom-image {
-    position: absolute;
+.bubble {
+    position: fixed;
 
+    width: 250px;
+    height: 200px;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* BUBBLE 1 */
+
+.bubble1 {
     top: 150px;
     left: 100px;
-
-    width: 250px;
-    height: 200px;
-
-    object-fit: contain;
 }
 
+/* BUBBLE 2 */
 
-.custom-image2 {
-    position: absolute;
-
-    top: 150px;
-    left: 700px;
-
-    width: 250px;
-    height: 200px;
-
-    object-fit: contain;
-}
-
-
-.custom-image3 {
-    position: absolute;
-
+.bubble2 {
     top: 450px;
     left: 100px;
-
-    width: 250px;
-    height: 200px;
-
-    object-fit: contain;
 }
-
 
 /* =====================================
    12. MOBILE RESPONSIVE
